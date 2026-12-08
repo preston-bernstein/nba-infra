@@ -23,10 +23,9 @@ jobs:
     with:
       shellcheck-paths: scripts
       checks: |
-        export DOMAIN=ci.example.com
         docker compose -f docker-compose.yml config -q --no-path-resolution
-        docker compose -f docker-compose.yml -f docker-compose.prod.yml config -q --no-path-resolution
-        docker compose -f docker-compose.yml -f docker-compose.prod.yml -f docker-compose.kafka.yml config -q --no-path-resolution
+        DOMAIN=ci.example.com docker compose -f docker-compose.yml -f docker-compose.prod.yml config -q --no-path-resolution
+        DOMAIN=ci.example.com docker compose -f docker-compose.yml -f docker-compose.prod.yml -f docker-compose.kafka.yml config -q --no-path-resolution
 
   markdown:
     runs-on: ubuntu-latest
