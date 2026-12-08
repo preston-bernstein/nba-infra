@@ -73,15 +73,15 @@ predictor       game.updated    1          -               0               -
 predictor       game.updated    2          1               1               0
 ```
 
-## Desktop
+## Local
 
-`docker-compose.kafka.yml` layers Kafka onto the desktop instance without changing `docker-compose.desktop.yml`:
+`docker-compose.kafka.yml` layers Kafka onto `docker-compose.yml`. Add `docker-compose.prod.yml` too, because it declares the named volumes the consumer uses. Or set `PREDICTOR_DATA_CACHE` and `PREDICTOR_ARTIFACTS` to host paths.
 
 ```sh
-docker compose -f docker-compose.desktop.yml -f docker-compose.kafka.yml up -d --build
+docker compose -f docker-compose.yml -f docker-compose.prod.yml -f docker-compose.kafka.yml up -d --build
 ```
 
-Sibling repos are found under `REPOS_DIR` (default `..`). If they sit next to the live compose file, set `REPOS_DIR=.`. It adds `kafka`, `kafka-init`, and `predictor-consumer`, and sets `KAFKA_BROKERS` on `api` and `go-feed`. No Kafka port is published on the host. Kafka data lives in the `kafka-data` volume. To turn Kafka off, run the desktop file alone.
+Sibling repos are found under `REPOS_DIR` (default `..`). It adds `kafka`, `kafka-init`, and `predictor-consumer`, and sets `KAFKA_BROKERS` on `api` and `go-feed`. No Kafka port is published on the host. Kafka data lives in the `kafka-data` volume. To turn Kafka off, run `docker-compose.yml` alone.
 
 ## Not covered
 

@@ -19,10 +19,7 @@ Public-facing notes for running the stack.
 
 ## Desktop-tier (internal, non-production)
 
-- A separate, non-production instance runs on an internal host, defined by `docker-compose.desktop.yml` (not part of the local/prod topology above). Same three services (api, go-feed, predictor), api published on port 3020 internally; go-feed and predictor stay internal-only, matching the production topology's privacy rules.
-- Built from source on the host (same sibling-repo layout as local integration); the api image still needs a prebuilt `api/dist` (see `scripts/up.sh` above) — copy it from an existing working instance rather than installing the Node/Nx toolchain fresh if the target host doesn't already have it.
-- Named volumes (`go-data`, `predictor-data-cache`, `predictor-artifacts`) hold this instance's own persistent state, separate from local/prod.
-- No reverse proxy or TLS in front of this instance; not exposed publicly.
+- The live apps VM stack is defined in the desktop-apps repo, at `compose/desktop/nba`. It has no Kafka. This repo no longer holds a desktop compose file.
 
 ## Production/VPS
 

@@ -104,4 +104,4 @@ else
   fi
 fi
 
-docker compose -f "$COMPOSE_FILE_PATH" up --build "${UP_ARGS[@]}"
+docker compose -f "$COMPOSE_FILE_PATH" up --build ${UP_ARGS[@]+"${UP_ARGS[@]}"}

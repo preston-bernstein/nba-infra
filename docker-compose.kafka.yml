@@ -1,6 +1,8 @@
-# Kafka layer for the desktop instance. Use it on top of docker-compose.desktop.yml:
-#   docker compose -f docker-compose.desktop.yml -f docker-compose.kafka.yml up -d --build
-# docker-compose.desktop.yml is not changed. Nothing is published on the host.
+# Kafka layer. It layers on docker-compose.yml. docker-compose.prod.yml declares the
+# named volumes it uses, so put it in the chain (or set PREDICTOR_DATA_CACHE and
+# PREDICTOR_ARTIFACTS to host paths):
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml -f docker-compose.kafka.yml up -d --build
+# Nothing is published on the host.
 # Sibling repos are found under REPOS_DIR (default ..). On a host where the repos sit
 # next to the live compose file, run from that folder with REPOS_DIR=. and
 #   docker compose -f docker-compose.yml -f nba-infra/docker-compose.kafka.yml up -d --build

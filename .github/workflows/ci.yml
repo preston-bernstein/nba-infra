@@ -23,7 +23,9 @@ jobs:
     with:
       shellcheck-paths: scripts
       checks: |
-        if [ -d ../nba-analytics-hub/api ] && [ -d ../nba-data-service ] && [ -d ../nba-predictor ]; then docker compose -f docker-compose.yml config >/dev/null && docker compose -f docker-compose.yml -f docker-compose.prod.yml config >/dev/null; else echo "Skipping compose config; sibling repos not present."; fi
+        docker compose -f docker-compose.yml config -q --no-path-resolution
+        DOMAIN=ci.example.com docker compose -f docker-compose.yml -f docker-compose.prod.yml config -q --no-path-resolution
+        DOMAIN=ci.example.com docker compose -f docker-compose.yml -f docker-compose.prod.yml -f docker-compose.kafka.yml config -q --no-path-resolution
 
   markdown:
     runs-on: ubuntu-latest
@@ -62,6 +64,12 @@ jobs:
           persist-credentials: false
       - name: Self-test the leaked-host guard (fail-to-pass proof)
         run: ./scripts/test-check-no-leaked-hosts.sh
+      - name: Check compose file names in docs exist
+        run: ./scripts/test-compose-refs.sh
+      - name: Check ci.yml cannot skip compose config
+        run: ./scripts/test-ci-compose.sh
+      - name: Check up.sh with no extra args
+        run: ./scripts/test-up-empty-args.sh
       - name: Check for real LAN IPs / host aliases in tracked files
         env:
           OPSEC_FORBIDDEN_LITERALS: ${{ secrets.OPSEC_FORBIDDEN_LITERALS }}
