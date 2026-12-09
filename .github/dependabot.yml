@@ -4,6 +4,7 @@ updates:
   # going stale: Dependabot rewrites the pin to the new commit and updates the
   # trailing version comment.
   - package-ecosystem: github-actions
+    open-pull-requests-limit: 0
     directory: /
     schedule:
       interval: weekly
@@ -19,6 +20,7 @@ updates:
 
   # Gate tools are pinned by hash. Dependabot proposes new versions through reviewed PRs.
   - package-ecosystem: pip
+    open-pull-requests-limit: 0
     directory: /gate-tools
     schedule:
       interval: weekly
@@ -28,6 +30,7 @@ updates:
       prefix: "ci"
 
   - package-ecosystem: npm
+    open-pull-requests-limit: 0
     directory: /gate-tools
     schedule:
       interval: weekly
