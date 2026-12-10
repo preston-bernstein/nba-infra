@@ -31,7 +31,7 @@ Created by the `kafka-init` job in `docker-compose.yml`. Re-running it is safe.
 ## Message
 
 - Key: `game.id`, so all events for one game stay in order on one partition.
-- Value: JSON that matches `schemas/game.updated.v1.json`.
+- Value: JSON that matches the schema owned by the producer: [game.updated.v1.json](https://github.com/preston-bernstein/nba-data-service/blob/main/internal/events/testdata/game.updated.v1.json).
 - `eventId` is a UUID made at publish time. A redelivered message keeps its id, so consumers dedupe on it.
 - Producers send only when a game is new or its `statusKind` or `score` changed.
 
