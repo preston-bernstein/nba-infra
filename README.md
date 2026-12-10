@@ -1,6 +1,6 @@
-> **Archived 2026-12-10.** This repo held the compose and proxy glue for the NBA stack, and it had no live code. The live stack is `compose/desktop/nba` in the desktop-apps repo. Kafka was removed from all NBA repos.
-
 # nba-infra
+
+> **Archived 2026-12-10.** This repo held the compose and proxy glue for the NBA stack, and it had no live code. The live stack is `compose/desktop/nba` in the desktop-apps repo. Kafka was removed from all NBA repos.
 
 [![CI](https://github.com/preston-bernstein/nba-infra/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/preston-bernstein/nba-infra/actions/workflows/ci.yml?query=branch%3Amain) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
