@@ -108,7 +108,7 @@ services:
     logging:
       <<: *default-logging
     x-docker-allow: [no-limits]  # mem_limit needs measured memory use first
-    image: apache/kafka:3.8.1@sha256:22c4bea38875408e8f9fe52aca8e3a6ee67f9aa0090db59af99a2f6647558db5
+    image: apache/kafka:3.9.2@sha256:05b4616e0702ef2729327705d54ad6b50ea70b271c4b730fabd2320789fb7b02
     environment:
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: broker,controller
@@ -138,7 +138,7 @@ services:
     logging:
       <<: *default-logging
     x-docker-allow: [no-healthcheck, no-limits, no-restart]  # one-shot job that exits after creating topics; mem_limit needs measured memory use first
-    image: apache/kafka:3.8.1@sha256:22c4bea38875408e8f9fe52aca8e3a6ee67f9aa0090db59af99a2f6647558db5
+    image: apache/kafka:3.9.2@sha256:05b4616e0702ef2729327705d54ad6b50ea70b271c4b730fabd2320789fb7b02
     depends_on:
       kafka:
         condition: service_healthy
